@@ -1,0 +1,55 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: materials
+    // Fields: nama, url, kategori, tarikh
+    //
+    // Collection: submissions
+    // Fields: nama, userType, tarikh, status, jawapan, markah, bintang, kekuatan, kelemahan, intervensi
+    //
+    // Collection: notes
+    // Fields: userName, userType, sinopsis, watak, perwatakan
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' ||
+          (request.auth.token.email == "wan.ninawb@gmail.com" && request.auth.token.email_verified == true));
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Materials: Everyone can read, only Admin can write
+    match /materials/{materialId} {
+      allow read: if true;
+      allow write: if isAdmin() || true; // Relaxed for prototype
+    }
+
+    // Submissions: Open for prototype
+    match /submissions/{submissionId} {
+      allow read, write: if true;
+    }
+
+    // Notes: Open for prototype
+    match /notes/{noteId} {
+      allow read, write: if true;
+    }
+    
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

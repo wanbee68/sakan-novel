@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "Material": {
+      "title": "Material",
+      "description": "Study materials or exercises",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string", "description": "Name of the material" },
+        "url": { "type": "string", "description": "URL to the material" },
+        "kategori": { "type": "string", "enum": ["Soalan", "Tips"], "description": "Category of material" },
+        "tarikh": { "type": "string", "description": "Date added" }
+      },
+      "required": ["nama", "url", "kategori", "tarikh"]
+    },
+    "Submission": {
+      "title": "Submission",
+      "description": "Student exercise submission",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string", "description": "Student name" },
+        "userType": { "type": "string", "description": "UASA or SPM" },
+        "tarikh": { "type": "string", "description": "Submission date" },
+        "status": { "type": "string", "enum": ["Baru", "Selesai"], "description": "Grading status" },
+        "jawapan": { "type": "string", "description": "Student answer" },
+        "markah": { "type": "number", "description": "Score" },
+        "bintang": { "type": "number", "description": "TP level" },
+        "kekuatan": { "type": "string", "description": "Strengths" },
+        "kelemahan": { "type": "string", "description": "Weaknesses" },
+        "intervensi": { "type": "string", "description": "Intervention" }
+      },
+      "required": ["nama", "userType", "tarikh", "status", "jawapan"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Student study notes",
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "userType": { "type": "string" },
+        "sinopsis": { "type": "string" },
+        "watak": { "type": "string" },
+        "perwatakan": { "type": "string" }
+      },
+      "required": ["userName", "userType"]
+    }
+  },
+  "firestore": {
+    "/materials/{materialId}": {
+      "schema": "Material",
+      "description": "Collection of study materials"
+    },
+    "/submissions/{submissionId}": {
+      "schema": "Submission",
+      "description": "Collection of student submissions"
+    },
+    "/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collection of student notes"
+    }
+  }
+}
